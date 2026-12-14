@@ -2,7 +2,7 @@
   "name": "@zjk01/dsh-connect-atomcode",
   "displayName": "DSH Connect AtomCode",
   "description": "把本机已登录 AtomCode 的 CodingPlan 模型作为常规模型接入 DeepSeek Harness：AtomCode 负责推理，工具、技能与文件访问仍由 Harness 调度 — expose your signed-in AtomCode CodingPlan models as ordinary DSH models; AtomCode reasons while the harness keeps tools, skills and file access.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "MIT",
   "private": false,
   "publishConfig": {
