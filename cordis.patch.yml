@@ -1,0 +1,7 @@
+# Load the AtomCode model provider without touching the profile's default model.
+# The plugin reads the signed-in AtomCode daemon's catalogue and exposes its
+# CodingPlan models as an ordinary DSH model provider; no separate login flow or
+# environment variable is required.
+- insert:
+    - id: atomcode-provider
+      name: '@zjk01/dsh-connect-atomcode'

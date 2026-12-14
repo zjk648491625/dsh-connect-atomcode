@@ -1,0 +1,76 @@
+{
+  "name": "@zjk01/dsh-connect-atomcode",
+  "displayName": "DSH Connect AtomCode",
+  "description": "把本机已登录 AtomCode 的 CodingPlan 模型作为常规模型接入 DeepSeek Harness：AtomCode 负责推理，工具、技能与文件访问仍由 Harness 调度 — expose your signed-in AtomCode CodingPlan models as ordinary DSH models; AtomCode reasons while the harness keeps tools, skills and file access.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "icon": "./icon.svg",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon.svg": "./icon.svg",
+    "./locale/*": "./locale/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "docs",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "atomcode",
+    "atomgit",
+    "codingplan",
+    "model-provider",
+    "cordis"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.1.7-rc.1 <0.3.0-0",
+    "@earendil-works/pi-ai": ">=0.85.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zjk648491625/dsh-connect-atomcode.git"
+  },
+  "homepage": "https://github.com/zjk648491625/dsh-connect-atomcode#readme",
+  "bugs": {
+    "url": "https://github.com/zjk648491625/dsh-connect-atomcode/issues"
+  }
+}

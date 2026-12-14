@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AtomCode",
+    "description": "Expose your signed-in AtomCode CodingPlan models as ordinary DeepSeek Harness models: AtomCode reasons while the harness keeps tools, skills and file access."
+  }
+}

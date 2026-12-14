@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AtomCode",
+    "description": "把本机已登录 AtomCode 的 CodingPlan 模型作为常规模型接入 DeepSeek Harness：AtomCode 负责推理，工具、技能与文件访问由 Harness 调度。"
+  }
+}
