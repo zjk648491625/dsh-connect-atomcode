@@ -46,6 +46,10 @@ Settings → **AtomCode**, three tabs:
 
 Local state: `~/.dsh/state/dsh-connect-atomcode/settings.json`.
 
+## Image input
+
+Image input is **not supported** right now: the AtomCode daemon's `POST /chat` protocol takes one plain-text `message` field and has no image content type. The bridge therefore declares every model as `input: ["text"]`, even when `/models` reports `supports_vision: true`. Sending an image is rejected explicitly (`pi-ai model "…" does not support image input`) instead of surfacing the host attachment-service error. `resolveAttachments` / `resolveImageAccess` are still wired into PiAiAdapter so the bridge only needs a protocol change if image support lands later.
+
 ## Notes
 
 - The AtomCode daemon is an agent and may invoke its own tools; the plugin pins the working directory to the harness workspace so tool capability ultimately stays under harness control.

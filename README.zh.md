@@ -46,6 +46,10 @@ npx dsh plugin --profile desktop add "<你的插件源码目录>/dsh-connect-ato
 
 本地状态文件：`~/.dsh/state/dsh-connect-atomcode/settings.json`。
 
+## 图片输入
+
+当前**不支持图片输入**：AtomCode 守护进程的 `POST /chat` 协议只接受单个纯文本 `message` 字段，没有图片内容类型。桥接层因此把所有模型都声明为 `input: ["text"]`，即使 `/models` 返回了 `supports_vision: true` 也不会对 Harness 宣称图片能力。发送图片会被明确拒绝（`pi-ai model "…" does not support image input`），而不是报错成宿主附件服务缺失。插件仍把 `resolveAttachments` / `resolveImageAccess` 透传给 PiAiAdapter，未来协议支持图片时只需改桥接层。
+
 ## 注意事项
 
 - AtomCode 的 daemon 是一个 agent，可能自行调用它自己的工具；插件把工作目录钉在 Harness 工作区，让外部工具能力最终由 Harness 掌控。

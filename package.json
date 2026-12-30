@@ -72,5 +72,8 @@
   "homepage": "https://github.com/zjk648491625/dsh-connect-atomcode#readme",
   "bugs": {
     "url": "https://github.com/zjk648491625/dsh-connect-atomcode/issues"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
   }
 }
